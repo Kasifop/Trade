@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Crypto & Stock Trading Master Guide (Stages 1–4)</title>
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM & THEME TOKENS (100% Offline, No External Fonts/CDNs)
+       ===================================================================== */
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --border: #263244;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --bull: #10b981;
+      --bull-soft: rgba(16, 185, 129, 0.14);
+      --bear: #ef4444;
+      --bear-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header & Sticky Nav */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber), var(--bull));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #0b1120;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--amber);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #0b1120;
+      border-color: var(--amber);
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+    }
+
+    .btn-bull {
+      background: var(--bull);
+      color: #0b1120;
+      border-color: var(--bull);
+    }
+
+    /* Stage Tabs */
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: #475569;
+    }
+
+    .tab-btn.active {
+      background: var(--amber);
+      color: #0b1120;
+      border-color: var(--amber);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Offline Save Tip Bar */
+    .save-tip {
+      max-width: 1180px;
+      width: 100%;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .save-tip-inner {
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .stage-section {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stage-section.active {
+      display: flex;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-bull { background: var(--bull-soft); color: var(--bull); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-bear { background: var(--bear-soft); color: var(--bear); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+
+    /* Interactive Selector Cards */
+    .selector-card {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .selector-card:hover {
+      border-color: #475569;
+      background: var(--bg-elevated);
+    }
+
+    .selector-card.active-bull {
+      border-color: var(--bull);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .selector-card.active-bear {
+      border-color: var(--bear);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .selector-card.active-amber {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.09);
+    }
+
+    .selector-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .selector-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Canvas Wrappers */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .canvas-box.tall {
+      height: 350px;
+    }
+
+    .canvas-box.short {
+      height: 155px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Info Boxes */
+    .info-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      margin-top: 10px;
+    }
+
+    .info-box-label {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .info-box p {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .tip-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #fde68a;
+      margin-top: 12px;
+    }
+
+    .danger-box {
+      background: var(--bear-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #fecaca;
+    }
+
+    /* Range Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    /* RSI Meter Bar */
+    .rsi-bar-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      margin: 10px 0 6px;
+    }
+
+    .rsi-bar-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      transition: left 0.2s ease;
+    }
+
+    /* Inputs for Calculator */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--amber);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-top: 4px;
+    }
+
+    .rr-visual-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .rr-risk {
+      background: var(--bear);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease;
+    }
+
+    .rr-reward {
+      background: var(--bull);
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease;
+    }
+
+    /* Checklists */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: #475569;
+    }
+
+    .check-item.checked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--bull);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .check-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Status Indicator */
+    .status-banner {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Tables / Lists */
+    .matrix-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .matrix-card h4 {
+      font-size: 0.9rem;
+      margin: 6px 0;
+    }
+
+    .matrix-card p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .comp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .comp-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .comp-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .form-grid, .result-grid, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .stage-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 14px;
+      }
+    }
+
+    /* Print / Save as PDF Mode */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .app-header, .save-tip, .btn, .slider-wrap, footer {
+        display: none !important;
+      }
+      .stage-section {
+        display: flex !important;
+        page-break-after: always;
+      }
+      .card, .info-box, .stat-card, .matrix-card, .check-item {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      .card-title, .selector-title, .check-title, .stat-value {
+        color: #0f172a !important;
+      }
+      .card-subtitle, .info-box p, .check-desc, .matrix-card p {
+        color: #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY HEADER & 4-STAGE NAVIGATION
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h1>Complete Crypto &amp; Stock Trading Master Guide</h1>
+            <div class="brand-sub">Stages 1–4 Interactive Offline Edition • Hinglish</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn" onclick="window.print()" title="Print or Save PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Save as PDF
+          </button>
+        </div>
+      </div>
+
+      <nav class="stage-nav" aria-label="Trading Stages">
+        <button class="tab-btn active" id="tab-1" onclick="switchStage(1)">Stage 1: Price Action</button>
+        <button class="tab-btn" id="tab-2" onclick="switchStage(2)">Stage 2: RSI, EMA &amp; Volume</button>
+        <button class="tab-btn" id="tab-3" onclick="switchStage(3)">Stage 3: Risk &amp; Psychology</button>
+        <button class="tab-btn" id="tab-4" onclick="switchStage(4)">Stage 4: Crypto &amp; India Rules</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Short Tip to Save File Locally -->
+  <div class="save-tip">
+    <div class="save-tip-inner">
+      <span><strong>Offline Save Tip:</strong> Is page ko apne computer ya phone me hamesha ke liye save karne ke liye <strong>Ctrl + S</strong> (Mac par <strong>Cmd + S</strong>) dabayein aur "Webpage, HTML only" chunein. Ye bina internet ke bhi 100% chalega!</span>
+      <span class="badge badge-sky">No Internet Needed</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main>
+
+    <!-- ===================================================================
+         STAGE 1: PRICE ACTION & CHART READING
+         =================================================================== -->
+    <section id="stage-1" class="stage-section active">
+
+      <!-- 1A. Candlestick Pattern Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--bull);"></span>1. Candlestick Pattern Explorer (Market ka Mood)</h2>
+            <p class="card-subtitle">Kisi bhi pattern par click karein, Open-High-Low-Close anatomy dekhein aur price reaction simulate karein.</p>
+          </div>
+          <button class="btn btn-primary" onclick="replayCandleSim()">▶ Simulate Price Reaction</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <button class="selector-card active-bull" id="pat-card-hammer" onclick="selectCandle('hammer')">
+            <span class="badge badge-bull">Bullish</span>
+            <div class="selector-title">Hammer (Hathoda)</div>
+            <div class="selector-desc">Bottom par lambi lower wick</div>
+          </button>
+          <button class="selector-card" id="pat-card-shooting" onclick="selectCandle('shooting')">
+            <span class="badge badge-bear">Bearish</span>
+            <div class="selector-title">Shooting Star</div>
+            <div class="selector-desc">Top par lambi upper wick</div>
+          </button>
+          <button class="selector-card" id="pat-card-bull_engulf" onclick="selectCandle('bull_engulf')">
+            <span class="badge badge-bull">Bullish</span>
+            <div class="selector-title">Bullish Engulfing</div>
+            <div class="selector-desc">Badi green candle red ko dhak le</div>
+          </button>
+          <button class="selector-card" id="pat-card-bear_engulf" onclick="selectCandle('bear_engulf')">
+            <span class="badge badge-bear">Bearish</span>
+            <div class="selector-title">Bearish Engulfing</div>
+            <div class="selector-desc">Badi red candle green ko dhak le</div>
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <div class="canvas-box">
+            <canvas id="candleCanvas"></canvas>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 id="candle-title" style="font-size:1.05rem;">Hammer (Hathoda)</h3>
+              <span id="candle-badge" class="badge badge-bull">Bullish Reversal</span>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label" style="color: var(--amber);">Anatomy (OHLC Structure)</div>
+              <p id="candle-anatomy">Chhoti body upar ki taraf hoti hai aur niche ki wick (shadow) body se kam se kam 2–3 guna lambi hoti hai. Green ya red dono valid hain, green zyada strong hoti hai.</p>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label" style="color: var(--sky);">Market Psychology</div>
+              <p id="candle-psych">Pehle sellers ne price ko bahut niche giraya, lekin wahan se strong buyers ne entry li aur price ko upar kheench kar close kiya. Sellers kamzor pad rahe hain.</p>
+            </div>
+            <div class="tip-box">
+              <strong>Pro Tip:</strong> Akeli candle par trade na lein—jab ye pattern kisi major <strong>Support</strong> ya <strong>Resistance</strong> level par bane, tabhi signal strong hota hai.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. Support & Resistance + Breakout vs Fakeout -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--amber);"></span>2. Support &amp; Resistance + Breakout vs Fakeout</h2>
+            <p class="card-subtitle">Farsh (Support) aur Chhat (Resistance) ka khel samjhein—high volume breakout aur fakeout me farq dekhein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="sr-btn-bounce" onclick="selectSR('bounce')">Range Bounce</button>
+            <button class="btn" id="sr-btn-breakout" onclick="selectSR('breakout')">High-Vol Breakout</button>
+            <button class="btn" id="sr-btn-fakeout" onclick="selectSR('fakeout')">Low-Vol Fakeout</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="canvas-box tall">
+            <canvas id="srCanvas"></canvas>
+          </div>
+          <div>
+            <span id="sr-badge" class="badge badge-bull">Range Trading</span>
+            <h3 id="sr-title" style="font-size:1.05rem; margin-top:8px;">Support par Buy, Resistance par Sell</h3>
+            <div class="info-box">
+              <div class="info-box-label" style="color: var(--amber);">Chart par kya ho raha hai?</div>
+              <p id="sr-desc">Price $62,000 (Support/Farsh) aur $68,000 (Resistance/Chhat) ke beech ghoom raha hai. Support par buyers active rehte hain aur Resistance par sellers.</p>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label" style="color: var(--bull);">Golden Rule</div>
+              <p id="sr-rule">Niche ke Volume Bars par hamesha nazar rakhein. Asli breakout tabhi maana jata hai jab candle Resistance ke upar high volume ke saath close ho.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. Chart Patterns Gallery -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--sky);"></span>3. 3 Must-Know Chart Patterns</h2>
+            <p class="card-subtitle">Ye patterns batate hain ki consolidation ke baad bada move kis direction me aayega.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>Double Bottom (W Pattern)</strong>
+              <span class="badge badge-bull">Bullish</span>
+            </div>
+            <div class="canvas-box short"><canvas id="patWCanvas"></canvas></div>
+            <p style="margin-top:8px;">Price do baar ek hi Support se takra kar upar uthta hai. Beech ki <strong>Neckline</strong> tootne par strong uptrend shuru hota hai.</p>
+          </div>
+
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>Double Top (M Pattern)</strong>
+              <span class="badge badge-bear">Bearish</span>
+            </div>
+            <div class="canvas-box short"><canvas id="patMCanvas"></canvas></div>
+            <p style="margin-top:8px;">Price do baar ek hi Resistance se takra kar girti hai. <strong>Neckline</strong> breakdown hone par tezi se girawat aati hai.</p>
+          </div>
+
+          <div class="matrix-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>Triangle Breakout</strong>
+              <span class="badge badge-amber">Breakout</span>
+            </div>
+            <div class="canvas-box short"><canvas id="patTriCanvas"></canvas></div>
+            <p style="margin-top:8px;">Price ek chhoti range me squeeze hota jata hai. Jis taraf high volume ke saath breakout ho, udhar bada move aata hai.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         STAGE 2: MOMENTUM & VOLUME INDICATORS
+         =================================================================== -->
+    <section id="stage-2" class="stage-section">
+
+      <!-- 2A. Interactive RSI Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--amber);"></span>1. Interactive RSI Simulator (Dual-Pane: Price + RSI 0–100)</h2>
+            <p class="card-subtitle">Scenario chunein aur slider scrub karke dekhein ki Overbought (&gt;70), Oversold (&lt;30), aur Bullish Divergence kaise kaam karta hai.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="rsi-btn-overbought" onclick="selectRSI('overbought')">Overbought (&gt;70)</button>
+            <button class="btn" id="rsi-btn-oversold" onclick="selectRSI('oversold')">Oversold (&lt;30)</button>
+            <button class="btn" id="rsi-btn-divergence" onclick="selectRSI('divergence')">Bullish Divergence</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="canvas-box tall">
+              <canvas id="rsiCanvas"></canvas>
+            </div>
+            <div class="slider-wrap">
+              <label for="rsi-slider" style="font-size:0.78rem; font-family:var(--font-mono); color:var(--text-secondary);">
+                Candle Step: <strong id="rsi-step-text" style="color:var(--amber);">12 / 12</strong>
+              </label>
+              <input type="range" id="rsi-slider" min="3" max="12" value="12" oninput="updateRSIStep(this.value)" />
+            </div>
+          </div>
+
+          <div>
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="stat-label">LIVE RSI (14) VALUE</span>
+                <span id="rsi-zone-badge" class="badge badge-bear">Overbought</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+                <div id="rsi-val-display" class="stat-value" style="color:var(--bear); font-size:2.1rem;">78.0</div>
+                <div id="rsi-price-display" style="font-family:var(--font-mono); font-weight:700; color:var(--text-secondary);">$68,400</div>
+              </div>
+              <div class="rsi-bar-track">
+                <div style="width:30%; background:rgba(16,185,129,0.28);"></div>
+                <div style="width:40%; background:rgba(100,116,139,0.2);"></div>
+                <div style="width:30%; background:rgba(239,68,68,0.28);"></div>
+                <div id="rsi-needle" class="rsi-bar-needle" style="left:78%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.65rem; font-family:var(--font-mono); color:var(--text-muted);">
+                <span>0</span><span>30 (Oversold)</span><span>50</span><span>70 (Overbought)</span><span>100</span>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-box-label" style="color: var(--amber);">Live Commentary</div>
+              <p id="rsi-commentary">Price resistance par hai aur RSI 78 (Overbought) ho gaya hai. Profit booking aane ka khatra zyada hai.</p>
+            </div>
+            <div class="tip-box">
+              <strong>Pro Tip:</strong> Strong bull run me RSI kaafi der tak 70 ke upar reh sakta hai. Confirmation ke liye hamesha price action (Red candle / Resistance) ka wait karein.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. EMA Crossover Visual Guide -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--bull);"></span>2. EMA Crossover Guide (Trend Following)</h2>
+            <p class="card-subtitle">EMA (Exponential Moving Average) recent prices ko zyada weight deta hai, isliye trend changes jaldi pakadta hai.</p>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <div class="matrix-card">
+            <span class="badge badge-sky">Short-Term / Swing</span>
+            <h4>9 &amp; 21 EMA</h4>
+            <p>Tez signals deta hai. Swing trading aur momentum entries ke liye best.</p>
+          </div>
+          <div class="matrix-card">
+            <span class="badge badge-bull">Medium-Term</span>
+            <h4>25 &amp; 50 EMA</h4>
+            <p>Kuch hafton ke trend ko pakadne aur noise kam karne ke liye useful.</p>
+          </div>
+          <div class="matrix-card">
+            <span class="badge badge-amber">Long-Term</span>
+            <h4>50 &amp; 100 EMA</h4>
+            <p>Mahinon tak chalne wale bade trends (Golden/Death moves) ke liye.</p>
+          </div>
+          <div class="matrix-card">
+            <span class="badge badge-bear">Very Long-Term</span>
+            <h4>100 &amp; 200 EMA</h4>
+            <p>Multi-year investing aur major bull/bear market ki pehchan ke liye.</p>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <strong>⚠ Whipsaws Warning (Sideways Market me bachein):</strong> Jab market ek range (sideways) me fasa ho, to fast aur slow EMA baar-baar ek dusre ko upar-niche kaat kar <strong>False Signals (Whipsaws)</strong> dete hain, jisse lagatar chhote losses ho sakte hain. Crossover sirf trending market me use karein!
+        </div>
+      </div>
+
+      <!-- 2C. Price-Volume Confirmation Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--sky);"></span>3. Price-Volume Confirmation Matrix</h2>
+            <p class="card-subtitle">Price disha batata hai, aur Volume us move ki asli taqat (conviction) batata hai.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="matrix-card" style="border-color: rgba(16,185,129,0.4);">
+            <span class="badge badge-bull">Price ↑ + Volume ↑</span>
+            <h4>Strong Uptrend / Real Breakout</h4>
+            <p>Bade buyers active hain. Breakout sustainable aur reliable maana jata hai.</p>
+          </div>
+          <div class="matrix-card" style="border-color: rgba(245,158,11,0.4);">
+            <span class="badge badge-amber">Price ↑ + Volume ↓</span>
+            <h4>Weak Rally / Fakeout Trap</h4>
+            <p>Bina bade players ke price upar ja raha hai. Kabhi bhi palat sakta hai—savdhan rahein!</p>
+          </div>
+          <div class="matrix-card" style="border-color: rgba(239,68,68,0.4);">
+            <span class="badge badge-bear">Price ↓ + Volume ↑</span>
+            <h4>Strong Downtrend / Panic</h4>
+            <p>Bhari selling pressure hai. Falling knife pakadne ki galti bilkul na karein.</p>
+          </div>
+          <div class="matrix-card" style="border-color: rgba(56,189,248,0.4);">
+            <span class="badge badge-sky">Price ↓ + Volume ↓</span>
+            <h4>Normal Pullback (Healthy)</h4>
+            <p>Uptrend ke beech halki profit booking hai. Sellers me zyada dam nahi hai.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: RISK MANAGEMENT & PSYCHOLOGY
+         =================================================================== -->
+    <section id="stage-3" class="stage-section">
+
+      <!-- 3A. Interactive Position Sizing & R:R Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--bull);"></span>1. Position Sizing &amp; Risk-to-Reward (R:R) Calculator</h2>
+            <p class="card-subtitle">Trade lene se pehle hamesha calculate karein ki galat hone par maximum kitna loss hoga aur kitni quantity leni chahiye.</p>
+          </div>
+          <span class="badge badge-amber">Rule: Risk max 1%–2% per trade</span>
+        </div>
+
+        <div class="split-layout">
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-capital">Total Trading Capital (₹)</label>
+              <input type="number" id="calc-capital" value="50000" min="100" step="500" oninput="calculateRisk()" />
+            </div>
+            <div class="field">
+              <label for="calc-risk-pct">Risk per Trade (%)</label>
+              <input type="number" id="calc-risk-pct" value="2" min="0.1" max="10" step="0.5" oninput="calculateRisk()" />
+            </div>
+            <div class="field">
+              <label for="calc-entry">Entry Price (₹)</label>
+              <input type="number" id="calc-entry" value="1000" min="0.01" step="10" oninput="calculateRisk()" />
+            </div>
+            <div class="field">
+              <label for="calc-sl">Stop-Loss Price (₹)</label>
+              <input type="number" id="calc-sl" value="950" min="0.01" step="10" oninput="calculateRisk()" />
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label for="calc-target">Target Price (₹)</label>
+              <input type="number" id="calc-target" value="1125" min="0.01" step="10" oninput="calculateRisk()" />
+            </div>
+          </div>
+
+          <div>
+            <div class="result-grid">
+              <div class="stat-card">
+                <div class="stat-label">MAX RISK AMOUNT</div>
+                <div id="res-risk-amt" class="stat-value" style="color: var(--bear);">₹1,000</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">QUANTITY TO BUY</div>
+                <div id="res-qty" class="stat-value" style="color: var(--sky);">20.00</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">POTENTIAL PROFIT</div>
+                <div id="res-profit" class="stat-value" style="color: var(--bull);">₹2,500</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">RISK : REWARD RATIO</div>
+                <div id="res-rr" class="stat-value" style="color: var(--amber);">1 : 2.50</div>
+              </div>
+            </div>
+
+            <div class="rr-visual-bar">
+              <div id="bar-risk" class="rr-risk" style="width: 29%;">Risk 1</div>
+              <div id="bar-reward" class="rr-reward" style="width: 71%;">Reward 2.5</div>
+            </div>
+
+            <div id="calc-verdict" class="tip-box" style="margin-top: 12px;">
+              <strong>Good Setup!</strong> Aapka R:R ratio 1:2 se behtar hai. Agar aap sirf 40% trades bhi jeet-te hain, tab bhi long-term me profitable rahenge.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. 5 Golden Rules of Psychology & Stop-Loss (localStorage saved) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--amber);"></span>2. 5 Golden Rules: Psychology &amp; Stop-Loss Discipline</h2>
+            <p class="card-subtitle">Tick kiye hue rules aapke browser (localStorage) me save ho jate hain.</p>
+          </div>
+          <button class="btn" onclick="resetChecklist('psych')">Reset Checkboxes</button>
+        </div>
+
+        <div class="checklist" id="psych-checklist">
+          <label class="check-item" data-key="psych_1">
+            <input type="checkbox" onchange="saveChecklist('psych')" />
+            <div>
+              <div class="check-title">1. Har trade me pehle se Stop-Loss lagao</div>
+              <div class="check-desc">Dimag me stop-loss rakhne se loss bada ho jata hai. System me SL order hona zaroori hai.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="psych_2">
+            <input type="checkbox" onchange="saveChecklist('psych')" />
+            <div>
+              <div class="check-title">2. Revenge Trading kabhi mat karo</div>
+              <div class="check-desc">Loss hone ke turant baad gusse me bada trade lena account khatam karne ka sabse tez rasta hai.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="psych_3">
+            <input type="checkbox" onchange="saveChecklist('psych')" />
+            <div>
+              <div class="check-title">3. Loss jaldi kato, Profit ko chalne do</div>
+              <div class="check-desc">Chhota profit dekh kar dar se bahar na niklo aur loss wale trade ko "wapas aayega" soch kar hold mat karo.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="psych_4">
+            <input type="checkbox" onchange="saveChecklist('psych')" />
+            <div>
+              <div class="check-title">4. FOMO (Fear Of Missing Out) se bacho</div>
+              <div class="check-desc">Agar koi coin/stock bahut upar nikal chuka hai to uske piche mat bhago—agle pullback ka wait karo.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="psych_5">
+            <input type="checkbox" onchange="saveChecklist('psych')" />
+            <div>
+              <div class="check-title">5. Har trade ko Trading Journal me likho</div>
+              <div class="check-desc">Entry reason, SL, target aur apni galti note karne se hi trading me consistency aati hai.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         STAGE 4: CRYPTO / BITCOIN SPECIFICS (INDIA FOCUS)
+         =================================================================== -->
+    <section id="stage-4" class="stage-section">
+
+      <!-- 4A. Spot vs Futures Comparison -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--bear);"></span>1. Spot vs Futures Trading (Beginners Alert!)</h2>
+            <p class="card-subtitle">Crypto me naye traders ke 90% losses High Leverage Futures ki wajah se hote hain.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="matrix-card" style="border-color: rgba(16,185,129,0.5);">
+            <span class="badge badge-bull">Recommended for Beginners</span>
+            <h3 style="margin-top:8px;">Spot Trading (Real Coin)</h3>
+            <ul class="comp-list">
+              <li>Aap asli Bitcoin (BTC) kharid kar apne wallet me rakhte hain.</li>
+              <li><strong>Zero Liquidation Risk:</strong> Price 20%–30% gir bhi jaye to aapka coin gayab nahi hota.</li>
+              <li>Shuruat ke kam se kam 6 mahine sirf Spot me hi trade karein.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card" style="border-color: rgba(239,68,68,0.5);">
+            <span class="badge badge-bear">High Risk — Avoid Early</span>
+            <h3 style="margin-top:8px;">Futures Trading (Leverage)</h3>
+            <ul class="comp-list">
+              <li>10x, 20x, 50x udhaar (leverage) lekar price par bet lagayi jati hai.</li>
+              <li><strong>Liquidation Risk:</strong> Sirf 2%–5% ulta move aane par aapka poora capital ₹0 ho sakta hai.</li>
+              <li>Funding fees aur high volatility beginners ke liye bahut khatarnak hai.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B. Crypto Specific Concepts & India Tax Card -->
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;"><span class="dot" style="background: var(--sky);"></span>2. Crypto Market Quick Explainers</h2>
+          <div class="info-box">
+            <div class="info-box-label" style="color: var(--amber);">Liquidity &amp; Stop-Loss Hunting</div>
+            <p>Bade players (Whales) aksar Support ke thoda niche ya Resistance ke upar price le jate hain jahan retail traders ke stop-loss lage hote hain, aur fir asli direction me move karte hain.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label" style="color: var(--sky);">BTC Dominance (BTC.D)</div>
+            <p>Batata hai ki pure crypto market ka kitna % paisa Bitcoin me hai. BTC.D badhe to altcoins kamzor hote hain; BTC.D gire to altcoin rally aa sakti hai.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label" style="color: var(--bull);">Funding Rate</div>
+            <p>Bahut zyada positive funding rate ka matlab hai sab log blindly Long (Buy) kar rahe hain—aisay me long squeeze (girawat) ka khatra rehta hai.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;"><span class="dot" style="background: var(--amber);"></span>3. India Crypto Tax &amp; Rules Summary</h2>
+          <div class="info-box" style="border-color: rgba(245,158,11,0.4);">
+            <div class="info-box-label" style="color: var(--amber);">Flat 30% Tax (No Loss Set-Off)</div>
+            <p>Bharat me crypto (VDA) ke profit par <strong>flat 30% tax</strong> (+ surcharge/cess) lagta hai. Ek coin ke loss ko dusre coin ke profit se adjust (set-off) nahi kiya ja sakta.</p>
+          </div>
+          <div class="info-box" style="border-color: rgba(239,68,68,0.4);">
+            <div class="info-box-label" style="color: var(--bear);">1% TDS on Every Sell/Swap</div>
+            <p>Har sell ya crypto-to-crypto swap transaction par <strong>1% TDS</strong> kat-ta hai. Isliye baar-baar chhote scalping trades karne se capital aur fees/tax dono badhte hain.</p>
+          </div>
+          <div class="tip-box">
+            <strong>Safety Rule:</strong> Hamesha <strong>FIU-IND Registered</strong> exchanges (jaise CoinDCX, CoinSwitch, etc.) hi use karein aur bina paper trading kiye real paisa na lagayein.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C. Interactive Pre-Trade Checklist -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><span class="dot" style="background: var(--bull);"></span>4. Interactive Pre-Trade Checklist (Bitcoin Entry se Pehle)</h2>
+            <p class="card-subtitle">Jab tak sabhi 6 boxes green tick na hon, real trade enter na karein.</p>
+          </div>
+          <button class="btn" onclick="resetChecklist('pretrade')">Reset Checklist</button>
+        </div>
+
+        <div class="checklist" id="pretrade-checklist">
+          <label class="check-item" data-key="pre_1">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">1. Higher Timeframe (4H / 1D) Trend check kar liya</div>
+              <div class="check-desc">Kya main main trend ke saath trade kar raha hoon?</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="pre_2">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">2. Clear Support / Resistance &amp; Volume confirmation hai</div>
+              <div class="check-desc">Kya breakout/bounce high volume ke saath confirm hua hai?</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="pre_3">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">3. RSI extreme zone ke khilaf to nahi hai</div>
+              <div class="check-desc">Overbought (&gt;75) par buy ya oversold (&lt;25) par sell to nahi kar raha?</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="pre_4">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">4. Stop-Loss &amp; Target pehle se decide hain (Min 1:2 R:R)</div>
+              <div class="check-desc">Max risk meri total capital ka 1%–2% hi hai.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="pre_5">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">5. Spot Trading ya safe Position Size hi use kar raha hoon</div>
+              <div class="check-desc">High leverage (gambling) bilkul nahi liya hai.</div>
+            </div>
+          </label>
+          <label class="check-item" data-key="pre_6">
+            <input type="checkbox" onchange="saveChecklist('pretrade')" />
+            <div>
+              <div class="check-title">6. Main shant dimag se trade le raha hoon (No FOMO / Revenge)</div>
+              <div class="check-desc">Loss hone par bhi main disciplined rahunga.</div>
+            </div>
+          </label>
+        </div>
+
+        <div id="ready-status" class="status-banner" style="background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.4); color: #fde68a;">
+          <span>⏳ Checklist Incomplete (0 / 6 checks done) — Trade mat lo!</span>
+          <span class="badge badge-amber">WAIT</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Complete Crypto &amp; Stock Trading Master Guide (Stages 1–4) • 100% Offline Educational HTML5 App • Practice on TradingView Paper Trading before using real capital.
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC (Pure Vanilla JS + HTML5 Canvas)
+       ===================================================================== -->
+  <script>
+    let currentStage = 1;
+
+    function switchStage(stageNum) {
+      currentStage = stageNum;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`stage-${i}`).classList.toggle('active', i === stageNum);
+        document.getElementById(`tab-${i}`).classList.toggle('active', i === stageNum);
+      }
+      requestAnimationFrame(() => {
+        if (stageNum === 1) {
+          drawCandleChart();
+          drawSRChart();
+          drawChartPatterns();
+        } else if (stageNum === 2) {
+          drawRSIChart();
+        }
+      });
+    }
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return null;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 1A: CANDLESTICK PATTERNS
+    // -----------------------------------------------------------------------
+    const candleData = {
+      hammer: {
+        title: 'Hammer (Hathoda)',
+        badge: 'Bullish Reversal',
+        badgeClass: 'badge-bull',
+        anatomy: 'Chhoti body upar ki taraf hoti hai aur niche ki wick (shadow) body se kam se kam 2–3 guna lambi hoti hai. Green ya red dono valid hain, green zyada strong hoti hai.',
+        psych: 'Pehle sellers ne price ko bahut niche giraya, lekin wahan se strong buyers ne entry li aur price ko upar kheench kar close kiya. Sellers kamzor pad rahe hain.',
+        candles: [
+          [82,85,74,76], [76,78,66,68], [68,70,56,58], [58,60,46,48], [48,50,37,39],
+          [38,42,16,40], // Hammer
+          [40,54,39,52], [52,66,50,64], [64,78,62,76], [76,88,74,86]
+        ],
+        patIdx: [5],
+        color: '#10b981',
+        label: 'HAMMER'
+      },
+      shooting: {
+        title: 'Shooting Star',
+        badge: 'Bearish Reversal',
+        badgeClass: 'badge-bear',
+        anatomy: 'Chhoti body niche ki taraf hoti hai aur upar ki taraf ek bahut lambi wick nikli hoti hai—ulte hathode jaisi.',
+        psych: 'Buyers ne price ko bahut upar le jane ki koshish ki, lekin upri levels par heavy selling aayi aur price niche close hua. Resistance par strong rejection mila hai.',
+        candles: [
+          [20,30,18,28], [28,40,26,38], [38,52,36,50], [50,64,48,62], [62,74,60,72],
+          [72,94,69,70], // Shooting Star
+          [70,71,56,58], [58,60,44,46], [46,48,32,34], [34,36,20,22]
+        ],
+        patIdx: [5],
+        color: '#ef4444',
+        label: 'SHOOTING STAR'
+      },
+      bull_engulf: {
+        title: 'Bullish Engulfing',
+        badge: 'Strong Bullish',
+        badgeClass: 'badge-bull',
+        anatomy: '2-candle pattern: Pehle ek chhoti red candle banti hai, aur agli badi green candle pichli red candle ki body ko poora dhak (engulf) leti hai.',
+        psych: 'Ek hi session me buyers ne pichle din ki poori selling ko khatam karke market par kabza kar liya hai.',
+        candles: [
+          [84,86,74,76], [76,78,64,66], [66,68,54,56], [56,58,44,46],
+          [46,48,36,38], [36,56,34,54], // Engulfing
+          [54,66,52,64], [64,76,62,74], [74,86,72,84], [84,92,81,90]
+        ],
+        patIdx: [4, 5],
+        color: '#10b981',
+        label: 'BULL ENGULFING'
+      },
+      bear_engulf: {
+        title: 'Bearish Engulfing',
+        badge: 'Strong Bearish',
+        badgeClass: 'badge-bear',
+        anatomy: '2-candle pattern: Uptrend ke top par ek chhoti green candle ke baad ek badi red candle use poora upar se niche dhak leti hai.',
+        psych: 'Buyers ki aakhiri koshish ke baad heavy sellers ne entry li hai aur trend niche palatne ka strong signal diya hai.',
+        candles: [
+          [18,28,16,26], [26,38,24,36], [36,50,34,48], [48,62,46,60],
+          [60,70,58,68], [70,72,50,52], // Engulfing
+          [52,54,40,42], [42,44,28,30], [30,32,18,20], [20,22,12,14]
+        ],
+        patIdx: [4, 5],
+        color: '#ef4444',
+        label: 'BEAR ENGULFING'
+      }
+    };
+
+    let activeCandle = 'hammer';
+    let candleShowCount = 10;
+    let candleTimer = null;
+
+    function selectCandle(key) {
+      activeCandle = key;
+      const d = candleData[key];
+      ['hammer', 'shooting', 'bull_engulf', 'bear_engulf'].forEach(k => {
+        const el = document.getElementById(`pat-card-${k}`);
+        el.className = 'selector-card';
+      });
+      const isBull = key === 'hammer' || key === 'bull_engulf';
+      document.getElementById(`pat-card-${key}`).classList.add(isBull ? 'active-bull' : 'active-bear');
+      document.getElementById('candle-title').textContent = d.title;
+      const b = document.getElementById('candle-badge');
+      b.textContent = d.badge;
+      b.className = `badge ${d.badgeClass}`;
+      document.getElementById('candle-anatomy').textContent = d.anatomy;
+      document.getElementById('candle-psych').textContent = d.psych;
+      replayCandleSim();
+    }
+
+    function replayCandleSim() {
+      if (candleTimer) clearInterval(candleTimer);
+      candleShowCount = 6;
+      drawCandleChart();
+      candleTimer = setInterval(() => {
+        if (candleShowCount < 10) {
+          candleShowCount++;
+          drawCandleChart();
+        } else {
+          clearInterval(candleTimer);
+        }
+      }, 380);
+    }
+
+    function drawCandleChart() {
+      const s = setupCanvas('candleCanvas');
+      if (!s) return;
+      const { ctx, w, h } = s;
+      const d = candleData[activeCandle];
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(51,65,85,0.35)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const y = (h / 5) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const padX = 28, padY = 26;
+      const cw = w - padX * 2, ch = h - padY * 2;
+      const slot = cw / 10;
+      const bodyW = Math.min(24, slot * 0.55);
+      const py = p => padY + ch - (p / 100) * ch;
+
+      // Highlight box around pattern candle(s)
+      const i0 = d.patIdx[0], i1 = d.patIdx[d.patIdx.length - 1];
+      ctx.fillStyle = d.color === '#10b981' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)';
+      ctx.strokeStyle = d.color;
+      ctx.setLineDash([4, 4]);
+      const zx = padX + i0 * slot + slot * 0.08;
+      const zw = (i1 - i0 + 1) * slot - slot * 0.16;
+      ctx.fillRect(zx, 14, zw, h - 28);
+      ctx.strokeRect(zx, 14, zw, h - 28);
+      ctx.setLineDash([]);
+
+      for (let i = 0; i < candleShowCount; i++) {
+        const [o, hi, lo, c] = d.candles[i];
+        const col = c >= o ? '#10b981' : '#ef4444';
+        const cx = padX + i * slot + slot / 2;
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, py(hi)); ctx.lineTo(cx, py(lo)); ctx.stroke();
+
+        const top = Math.min(py(o), py(c));
+        const bh = Math.max(4, Math.abs(py(c) - py(o)));
+        ctx.fillStyle = col;
+        ctx.fillRect(cx - bodyW / 2, top, bodyW, bh);
+
+        if (i === i1) {
+          ctx.font = '700 10px monospace';
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.fillText(d.label, cx, d.color === '#10b981' ? Math.min(h - 6, py(lo) + 14) : Math.max(12, py(hi) - 7));
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 1B: SUPPORT & RESISTANCE + BREAKOUT/FAKEOUT
+    // -----------------------------------------------------------------------
+    const srData = {
+      bounce: {
+        badge: 'Range Trading',
+        badgeClass: 'badge-bull',
+        title: 'Support par Buy, Resistance par Sell',
+        desc: 'Price $62,000 (Support/Farsh) aur $68,000 (Resistance/Chhat) ke beech ghoom raha hai. Support par buyers active rehte hain aur Resistance par sellers.',
+        rule: 'Range me beech price par trade na karein—sirf Support ya Resistance ke paas hi entry plan karein.',
+        prices: [48,34,31,45,62,69,55,38,30,44,60,68,52,33,47],
+        vols:   [30,55,65,40,45,60,35,40,70,50,45,65,40,68,50]
+      },
+      breakout: {
+        badge: 'Role Reversal Breakout',
+        badgeClass: 'badge-amber',
+        title: 'High-Volume Breakout: Chhat bani naya Farsh!',
+        desc: 'High volume ke saath $68,000 toot gaya. Jab price wapas Retest ke liye aaya, to purana Resistance hi ab naya Support ban gaya.',
+        rule: 'Asli breakout par Volume bars average se kaafi bade hote hain. Retest par Buy karna sabse safe hai.',
+        prices: [35,50,67,52,36,48,66,69,83,86,72,70,82,91,95],
+        vols:   [35,40,50,35,40,45,55,60,98,85,40,45,78,82,75]
+      },
+      fakeout: {
+        badge: 'Bull Trap (Fakeout)',
+        badgeClass: 'badge-bear',
+        title: 'Low-Volume Fakeout se savdhan!',
+        desc: 'Price $68,000 ke upar to nikla, lekin niche Volume bahut kam tha (bade buyers absent the). Turant price gir kar range ke andar wapas aa gaya.',
+        rule: 'Bina high volume ke breakout par FOMO buying kabhi na karein—yahi sabse bada retail trap hai.',
+        prices: [34,48,66,50,35,52,67,75,65,54,43,33,38,31,35],
+        vols:   [40,45,50,35,45,40,42,20,58,70,74,65,40,50,45]
+      }
+    };
+
+    let activeSR = 'bounce';
+
+    function selectSR(key) {
+      activeSR = key;
+      ['bounce', 'breakout', 'fakeout'].forEach(k => {
+        document.getElementById(`sr-btn-${k}`).className = k === key ? 'btn btn-primary' : 'btn';
+      });
+      const d = srData[key];
+      const b = document.getElementById('sr-badge');
+      b.textContent = d.badge;
+      b.className = `badge ${d.badgeClass}`;
+      document.getElementById('sr-title').textContent = d.title;
+      document.getElementById('sr-desc').textContent = d.desc;
+      document.getElementById('sr-rule').textContent = d.rule;
+      drawSRChart();
+    }
+
+    function drawSRChart() {
+      const s = setupCanvas('srCanvas');
+      if (!s) return;
+      const { ctx, w, h } = s;
+      const d = srData[activeSR];
+      ctx.clearRect(0, 0, w, h);
+
+      const padX = 24, topY = 20, pBot = h * 0.72, vTop = h * 0.78, vBot = h - 10;
+      const cw = w - padX * 2, ph = pBot - topY, vh = vBot - vTop;
+      const py = p => topY + ph - (p / 100) * ph;
+
+      // Resistance Line (70)
+      const yr = py(70);
+      ctx.strokeStyle = activeSR === 'breakout' ? '#10b981' : '#ef4444';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padX, yr); ctx.lineTo(w - padX, yr); ctx.stroke();
+      // Support Line (30)
+      const ys = py(30);
+      ctx.strokeStyle = '#10b981';
+      ctx.beginPath(); ctx.moveTo(padX, ys); ctx.lineTo(w - padX, ys); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = '700 10px monospace';
+      ctx.fillStyle = activeSR === 'breakout' ? '#34d399' : '#f87171';
+      ctx.fillText(activeSR === 'breakout' ? 'OLD RESISTANCE → NEW SUPPORT ($68k)' : 'RESISTANCE ($68k)', padX + 4, yr - 6);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('SUPPORT ($62k)', padX + 4, ys + 13);
+
+      // Divider
+      ctx.strokeStyle = '#263244';
+      ctx.beginPath(); ctx.moveTo(0, h * 0.75); ctx.lineTo(w, h * 0.75); ctx.stroke();
+
+      // Volume bars
+      const step = cw / (d.prices.length - 1);
+      const bw = Math.min(16, step * 0.55);
+      d.vols.forEach((v, i) => {
+        const x = padX + i * step;
+        const up = i === 0 || d.prices[i] >= d.prices[i - 1];
+        const bh = (v / 100) * vh;
+        ctx.fillStyle = up ? 'rgba(16,185,129,0.65)' : 'rgba(239,68,68,0.65)';
+        ctx.fillRect(x - bw / 2, vBot - bh, bw, bh);
+      });
+
+      // Price Line
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      d.prices.forEach((p, i) => {
+        const x = padX + i * step, y = py(p);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      d.prices.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.arc(padX + i * step, py(p), 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 1C: CHART PATTERNS
+    // -----------------------------------------------------------------------
+    function drawChartPatterns() {
+      const wRes = setupCanvas('patWCanvas');
+      if (wRes) {
+        const { ctx, w, h } = wRes;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(245,158,11,0.6)'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(12, h*0.46); ctx.lineTo(w-12, h*0.46); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        [[0.08,0.2],[0.26,0.8],[0.46,0.46],[0.64,0.8],[0.80,0.46],[0.92,0.16]].forEach(([x,y],i)=> i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));
+        ctx.stroke();
+      }
+      const mRes = setupCanvas('patMCanvas');
+      if (mRes) {
+        const { ctx, w, h } = mRes;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(245,158,11,0.6)'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(12, h*0.54); ctx.lineTo(w-12, h*0.54); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        [[0.08,0.82],[0.26,0.2],[0.46,0.54],[0.64,0.2],[0.80,0.54],[0.92,0.86]].forEach(([x,y],i)=> i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));
+        ctx.stroke();
+      }
+      const tRes = setupCanvas('patTriCanvas');
+      if (tRes) {
+        const { ctx, w, h } = tRes;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(w*0.1,h*0.18); ctx.lineTo(w*0.78,h*0.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w*0.1,h*0.82); ctx.lineTo(w*0.78,h*0.5); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        [[0.12,0.8],[0.25,0.26],[0.38,0.7],[0.5,0.36],[0.62,0.58],[0.72,0.47],[0.9,0.18]].forEach(([x,y],i)=> i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));
+        ctx.stroke();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 2A: INTERACTIVE RSI SIMULATOR
+    // -----------------------------------------------------------------------
+    const rsiData = {
+      overbought: {
+        prices: [62500,63200,64000,64900,66000,67100,68000,68400,67400,66300,65400,64600],
+        rsi:    [46,51,56,61,66,71,75,78,69,61,54,48],
+        notes: [
+          'Normal upmove shuru hua (RSI 46).',
+          'Buying badhne se RSI 50 ke upar gaya.',
+          'Momentum strong ho raha hai (RSI 56).',
+          'Steady uptrend jaari hai (RSI 61).',
+          'Tez rally, RSI 66 par pahuncha.',
+          'Warning: RSI 71 — Overbought zone me entry!',
+          'Resistance ke paas RSI 75 ho gaya.',
+          'Peak Alert: RSI 78! Yahan fresh buy risky hai.',
+          'Reversal shuru: RSI 70 ke niche (69) mud gaya.',
+          'Profit booking jaari hai (RSI 61).',
+          'Pullback badh raha hai (RSI 54).',
+          'Price wapas $64,600 aur RSI cool down (48).'
+        ]
+      },
+      oversold: {
+        prices: [66800,66000,65100,64200,63300,62500,61900,61600,62600,63700,64600,65500],
+        rsi:    [52,46,41,36,32,28,25,22,33,42,49,55],
+        notes: [
+          'Upar se halki selling shuru (RSI 52).',
+          'RSI 50 ke niche aaya (46).',
+          'Selling momentum badh raha hai (RSI 41).',
+          'Panic selling shuru (RSI 36).',
+          'RSI 32 — Oversold ke bahut kareeb.',
+          'RSI 28 — Oversold zone! Selling se bachein.',
+          'Support ke paas RSI 25.',
+          'Bottom Alert: RSI 22! Sellers thak chuke hain.',
+          'Strong Bounce: RSI 30 ke upar (33) nikla!',
+          'Buyers wapas aa gaye hain (RSI 42).',
+          'Recovery strong ho rahi hai (RSI 49).',
+          'Uptrend wapas resume hua (RSI 55).'
+        ]
+      },
+      divergence: {
+        prices: [65700,64600,63400,62200,63600,64200,63100,62100,61200,62900,64200,65600],
+        rsi:    [48,40,31,24,36,43,38,35,34,45,53,61],
+        div: [3, 8],
+        notes: [
+          'Girawat shuru hui (RSI 48).',
+          'Selling pressure badha (RSI 40).',
+          'Price tezi se gir raha hai (RSI 31).',
+          'Low 1: Price $62,200 par aur RSI 24 (Oversold).',
+          'Chhota bounce aaya (RSI 36).',
+          'Price $64,200 se fir niche muda.',
+          'Selling wapas aayi (RSI 38).',
+          'Price pichle low ke niche ja raha hai.',
+          'BULLISH DIVERGENCE! Price ne Lower Low ($61,200) banaya, par RSI ne Higher Low (34) banaya!',
+          'Divergence ka asar: strong green bounce (RSI 45).',
+          'Momentum buyers ke haath me (RSI 53).',
+          'Bada reversal complete (RSI 61).'
+        ]
+      }
+    };
+
+    let activeRSI = 'overbought';
+    let rsiStep = 12;
+
+    function selectRSI(key) {
+      activeRSI = key;
+      rsiStep = 12;
+      document.getElementById('rsi-slider').value = 12;
+      ['overbought', 'oversold', 'divergence'].forEach(k => {
+        document.getElementById(`rsi-btn-${k}`).className = k === key ? 'btn btn-primary' : 'btn';
+      });
+      updateRSIStep(12);
+    }
+
+    function updateRSIStep(val) {
+      rsiStep = parseInt(val, 10);
+      const d = rsiData[activeRSI];
+      const idx = rsiStep - 1;
+      const rv = d.rsi[idx];
+      const pv = d.prices[idx];
+
+      document.getElementById('rsi-step-text').textContent = `${rsiStep} / 12`;
+      document.getElementById('rsi-val-display').textContent = rv.toFixed(1);
+      document.getElementById('rsi-price-display').textContent = `$${pv.toLocaleString()}`;
+      document.getElementById('rsi-needle').style.left = `calc(${rv}% - 2px)`;
+      document.getElementById('rsi-commentary').textContent = d.notes[idx];
+
+      const badge = document.getElementById('rsi-zone-badge');
+      const vEl = document.getElementById('rsi-val-display');
+      if (rv >= 70) {
+        badge.textContent = 'Overbought (>70)'; badge.className = 'badge badge-bear'; vEl.style.color = 'var(--bear)';
+      } else if (rv <= 30) {
+        badge.textContent = 'Oversold (<30)'; badge.className = 'badge badge-bull'; vEl.style.color = 'var(--bull)';
+      } else {
+        badge.textContent = 'Neutral (30–70)'; badge.className = 'badge badge-amber'; vEl.style.color = 'var(--amber)';
+      }
+      drawRSIChart();
+    }
+
+    function drawRSIChart() {
+      const s = setupCanvas('rsiCanvas');
+      if (!s) return;
+      const { ctx, w, h } = s;
+      const d = rsiData[activeRSI];
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 46, padR = 16;
+      const pTop = 16, pBot = h * 0.54, rTop = h * 0.62, rBot = h - 14;
+      const cw = w - padL - padR, ph = pBot - pTop, rh = rBot - rTop;
+
+      const minP = Math.min(...d.prices) - 400;
+      const maxP = Math.max(...d.prices) + 400;
+      const py = p => pTop + ph - ((p - minP) / (maxP - minP)) * ph;
+      const ry = r => rTop + rh - (r / 100) * rh;
+      const step = cw / 11;
+
+      // Pane divider
+      ctx.strokeStyle = '#263244'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, h * 0.58); ctx.lineTo(w, h * 0.58); ctx.stroke();
+
+      // Top Price Line
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i < rsiStep; i++) {
+        const x = padL + i * step, y = py(d.prices[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.font = '600 10px monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'right';
+      ctx.fillText(`$${Math.round(maxP - 400)}`, padL - 6, py(maxP - 400) + 3);
+      ctx.fillText(`$${Math.round(minP + 400)}`, padL - 6, py(minP + 400) + 3);
+
+      // RSI Zones
+      const y70 = ry(70), y30 = ry(30);
+      ctx.fillStyle = 'rgba(239,68,68,0.12)'; ctx.fillRect(padL, rTop, cw, y70 - rTop);
+      ctx.fillStyle = 'rgba(16,185,129,0.12)'; ctx.fillRect(padL, y30, cw, rBot - y30);
+
+      ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(239,68,68,0.6)'; ctx.beginPath(); ctx.moveTo(padL, y70); ctx.lineTo(w - padR, y70); ctx.stroke();
+      ctx.strokeStyle = 'rgba(16,185,129,0.6)'; ctx.beginPath(); ctx.moveTo(padL, y30); ctx.lineTo(w - padR, y30); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillText('70', padL - 8, y70 + 3);
+      ctx.fillText('30', padL - 8, y30 + 3);
+
+      // RSI Line
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < rsiStep; i++) {
+        const x = padL + i * step, y = ry(d.rsi[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      for (let i = 0; i < rsiStep; i++) {
+        const rv = d.rsi[i];
+        ctx.beginPath();
+        ctx.arc(padL + i * step, ry(rv), i === rsiStep - 1 ? 5 : 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = rv >= 70 ? '#ef4444' : rv <= 30 ? '#10b981' : '#f59e0b';
+        ctx.fill();
+      }
+
+      // Divergence marker lines
+      if (d.div && rsiStep > d.div[1]) {
+        const [i1, i2] = d.div;
+        ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(padL + i1 * step, py(d.prices[i1])); ctx.lineTo(padL + i2 * step, py(d.prices[i2])); ctx.stroke();
+        ctx.strokeStyle = '#10b981';
+        ctx.beginPath(); ctx.moveTo(padL + i1 * step, ry(d.rsi[i1])); ctx.lineTo(padL + i2 * step, ry(d.rsi[i2])); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 3A: RISK MANAGEMENT & R:R CALCULATOR
+    // -----------------------------------------------------------------------
+    function calculateRisk() {
+      const capital = parseFloat(document.getElementById('calc-capital').value) || 0;
+      const riskPct = parseFloat(document.getElementById('calc-risk-pct').value) || 0;
+      const entry = parseFloat(document.getElementById('calc-entry').value) || 0;
+      const sl = parseFloat(document.getElementById('calc-sl').value) || 0;
+      const target = parseFloat(document.getElementById('calc-target').value) || 0;
+
+      const maxRiskAmt = capital * (riskPct / 100);
+      const riskPerUnit = Math.abs(entry - sl);
+      const rewardPerUnit = Math.abs(target - entry);
+
+      let qty = 0, profit = 0, rr = 0;
+      if (riskPerUnit > 0) {
+        qty = maxRiskAmt / riskPerUnit;
+        profit = qty * rewardPerUnit;
+        rr = rewardPerUnit / riskPerUnit;
+      }
+
+      document.getElementById('res-risk-amt').textContent = `₹${Math.round(maxRiskAmt).toLocaleString('en-IN')}`;
+      document.getElementById('res-qty').textContent = qty.toFixed(qty >= 10 ? 2 : 4);
+      document.getElementById('res-profit').textContent = `₹${Math.round(profit).toLocaleString('en-IN')}`;
+      document.getElementById('res-rr').textContent = `1 : ${rr.toFixed(2)}`;
+
+      const totalParts = 1 + rr;
+      const riskW = totalParts > 0 ? Math.max(15, Math.min(85, (1 / totalParts) * 100)) : 50;
+      const rewardW = 100 - riskW;
+      document.getElementById('bar-risk').style.width = `${riskW}%`;
+      document.getElementById('bar-reward').style.width = `${rewardW}%`;
+      document.getElementById('bar-risk').textContent = `Risk 1`;
+      document.getElementById('bar-reward').textContent = `Reward ${rr.toFixed(1)}`;
+
+      const verdict = document.getElementById('calc-verdict');
+      if (riskPerUnit === 0) {
+        verdict.innerHTML = '<strong>Invalid Input:</strong> Entry Price aur Stop-Loss barabar nahi ho sakte.';
+      } else if (rr >= 2) {
+        verdict.innerHTML = `<strong>Good Setup (1:${rr.toFixed(2)})!</strong> Ye professional R:R ratio hai. Long-term me profitable rehne ke chances high hain.`;
+      } else if (rr >= 1) {
+        verdict.innerHTML = `<strong>Average Setup (1:${rr.toFixed(2)}):</strong> Koshish karein ki minimum 1:2 ka target mile.`;
+      } else {
+        verdict.innerHTML = `<strong>Risky Setup (1:${rr.toFixed(2)}):</strong> Aapka reward risk se bhi kam hai! Aise trade avoid karein.`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // STAGE 3B & 4C: LOCALSTORAGE CHECKLISTS
+    // -----------------------------------------------------------------------
+    function saveChecklist(group) {
+      const container = document.getElementById(`${group}-checklist`);
+      const items = container.querySelectorAll('.check-item');
+      const state = {};
+      let checkedCount = 0;
+
+      items.forEach(item => {
+        const key = item.dataset.key;
+        const cb = item.querySelector('input[type="checkbox"]');
+        state[key] = cb.checked;
+        item.classList.toggle('checked', cb.checked);
+        if (cb.checked) checkedCount++;
+      });
+
+      try {
+        localStorage.setItem(`trading_guide_${group}`, JSON.stringify(state));
+      } catch (e) {}
+
+      if (group === 'pretrade') {
+        const banner = document.getElementById('ready-status');
+        if (checkedCount === items.length) {
+          banner.style.background = 'var(--bull-soft)';
+          banner.style.borderColor = 'rgba(16,185,129,0.5)';
+          banner.style.color = '#6ee7b7';
+          banner.innerHTML = `<span>✅ Ready to Trade! (${checkedCount} / ${items.length} checks complete) — Execute with discipline.</span><span class="badge badge-bull">GO</span>`;
+        } else {
+          banner.style.background = 'var(--amber-soft)';
+          banner.style.borderColor = 'rgba(245,158,11,0.4)';
+          banner.style.color = '#fde68a';
+          banner.innerHTML = `<span>⏳ Checklist Incomplete (${checkedCount} / ${items.length} checks done) — Trade mat lo!</span><span class="badge badge-amber">WAIT</span>`;
+        }
+      }
+    }
+
+    function loadChecklist(group) {
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem(`trading_guide_${group}`) || '{}');
+      } catch (e) {}
+      const container = document.getElementById(`${group}-checklist`);
+      container.querySelectorAll('.check-item').forEach(item => {
+        const cb = item.querySelector('input[type="checkbox"]');
+        cb.checked = !!state[item.dataset.key];
+        item.classList.toggle('checked', cb.checked);
+      });
+      saveChecklist(group);
+    }
+
+    function resetChecklist(group) {
+      const container = document.getElementById(`${group}-checklist`);
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      saveChecklist(group);
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE & HANDLE RESIZE
+    // -----------------------------------------------------------------------
+    window.addEventListener('resize', () => {
+      if (currentStage === 1) {
+        drawCandleChart();
+        drawSRChart();
+        drawChartPatterns();
+      } else if (currentStage === 2) {
+        drawRSIChart();
+      }
+    });
+
+    window.onload = function () {
+      calculateRisk();
+      loadChecklist('psych');
+      loadChecklist('pretrade');
+      selectCandle('hammer');
+      selectSR('bounce');
+      drawChartPatterns();
+      selectRSI('overbought');
+    };
+  </script>
+</body>
+</html>
